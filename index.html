@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff78be">
+  <title>Dating with me～</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" aria-live="polite">
+    <span class="flower flower-a" aria-hidden="true">✿</span>
+    <span class="flower flower-b" aria-hidden="true">❀</span>
+    <span class="flower flower-c" aria-hidden="true">✽</span>
+
+    <section class="card" data-step="invite" aria-label="约会邀请">
+      <figure class="avatar"><img src="assets/bear.png" alt="一只可爱的小熊"></figure>
+      <h1>🌸 可以和我一起约会嘛？！🌸</h1>
+      <p class="subtitle">系统检测到：对方已经紧张到开始扣手手了。</p>
+      <div class="actions">
+        <button class="pill yes" data-action="yes">愿意 ❤</button>
+        <button class="pill no" data-action="no">不要 🦶</button>
+      </div>
+    </section>
+
+    <section class="card hidden" data-step="surprise" aria-label="确认邀请">
+      <div class="badge red">🥜</div>
+      <h2>等下，你真的点了愿意？？😭</h2>
+      <p class="subtitle">我都已经准备好被你点“不要”了。</p>
+      <button class="pill primary" data-action="continue">好啦好啦 →</button>
+    </section>
+
+    <section class="card hidden" data-step="date" aria-label="选择约会时间">
+      <div class="badge">📅</div>
+      <h2>所以...你什么时候有空？☺️</h2>
+      <form id="dateForm" class="form" novalidate>
+        <label class="date-field"><span>选一天 📆</span><input id="date" type="date" required><em class="nudge" id="dateNudge">点这里啦，小笨蛋 👇</em></label>
+        <fieldset class="time-field">
+          <legend>几点见？⏰</legend>
+          <input id="time" type="hidden" required>
+          <div class="time-picker">
+            <button id="timeToggle" class="time-toggle" type="button" aria-expanded="false" aria-controls="timeGrid">
+              <span id="timeLabel">选择时间...</span><span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div id="timeGrid" class="time-grid hidden" role="radiogroup" aria-label="选择见面时间" tabindex="-1">
+              <button type="button" data-time="08:00">08:00</button><button type="button" data-time="08:30">08:30</button>
+              <button type="button" data-time="09:00">09:00</button><button type="button" data-time="09:30">09:30</button>
+              <button type="button" data-time="10:00">10:00</button><button type="button" data-time="10:30">10:30</button>
+              <button type="button" data-time="11:00">11:00</button><button type="button" data-time="11:30">11:30</button>
+              <button type="button" data-time="12:00">12:00</button><button type="button" data-time="12:30">12:30</button>
+              <button type="button" data-time="13:00">13:00</button><button type="button" data-time="13:30">13:30</button>
+              <button type="button" data-time="14:00">14:00</button><button type="button" data-time="14:30">14:30</button>
+              <button type="button" data-time="15:00">15:00</button><button type="button" data-time="15:30">15:30</button>
+              <button type="button" data-time="16:00">16:00</button><button type="button" data-time="16:30">16:30</button>
+              <button type="button" data-time="17:00">17:00</button><button type="button" data-time="17:30">17:30</button>
+              <button type="button" data-time="18:00">18:00</button><button type="button" data-time="18:30">18:30</button>
+              <button type="button" data-time="19:00">19:00</button><button type="button" data-time="19:30">19:30</button>
+              <button type="button" data-time="20:00">20:00</button>
+            </div>
+            <em class="nudge" id="timeNudge">点这里啦，小笨蛋 👇</em>
+          </div>
+        </fieldset>
+        <button class="pill primary wide">确定时间 ❤</button>
+      </form>
+    </section>
+
+    <section class="card food-card hidden" data-step="food" aria-label="选择食物">
+      <h2>我们吃点什么？🍽️✨</h2>
+      <p class="subtitle">挑一个当天的约会氛围。</p>
+      <div id="foods" class="food-grid">
+        <button data-food="中餐">🥢<span>中餐</span></button><button data-food="西餐">🍽️<span>西餐</span></button>
+        <button data-food="日韩料理">🍣<span>日韩料理</span></button><button data-food="火锅">🍲<span>火锅</span></button>
+        <button data-food="烧烤烤肉">🍖<span>烧烤烤肉</span></button><button data-food="地方小吃">🥟<span>地方小吃</span></button>
+        <button data-food="粤菜">🦐<span>粤菜</span></button><button data-food="川湘菜">🌶️<span>川湘菜</span></button>
+        <button data-food="江浙菜">🐟<span>江浙菜</span></button><button data-food="甜品饮品">🍰<span>甜品饮品</span></button>
+        <button data-food="自助餐">🍱<span>自助餐</span></button><button data-food="other">✍️<span>其他</span></button>
+      </div>
+      <form id="customForm" class="custom hidden">
+        <label for="customFood">你想吃什么？</label>
+        <div><div class="custom-food-field"><input id="customFood" placeholder="比如：麦当劳、披萨、蛋糕..."><em class="nudge" id="foodNudge">想吃什么要告诉我呀 👇</em></div><button class="pill primary">就吃这个 ❤</button></div>
+      </form>
+    </section>
+
+    <section class="card hidden" data-step="finish" aria-label="最终确认">
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <figure class="avatar"><img src="assets/bear.png" alt="开心的小熊"></figure>
+      <h2 class="happy-title">一想到要见你，就忍不住开心～ 🥰</h2>
+      <p id="summary" class="subtitle"></p>
+      <div class="menu">
+        <div><span>DATE</span><strong id="menuDate">待定</strong></div>
+        <div><span>TIME</span><strong id="menuTime">待定</strong></div>
+        <div><span>MENU</span><strong id="menuFood">待定</strong></div>
+      </div>
+      <div class="hearts">♥ ♥ ♥ ♥ ♥</div>
+      <p class="happy-note">我会准时出现，带着一点紧张和满满的期待 💗</p>
+      <button class="text-btn" data-action="restart">再选一次</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
