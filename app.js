@@ -4,6 +4,8 @@ const dateInput = document.querySelector('#date');
 const timeInput = document.querySelector('#time');
 const state = { date: '', time: '', food: '' };
 let dodgeCount = 0;
+let secretTapCount = 0;
+let secretTapTimer;
 
 dateInput.min = new Date().toISOString().slice(0, 10);
 
@@ -60,9 +62,41 @@ document.addEventListener('click', event => {
   if (action === 'yes') show('surprise');
   if (action === 'continue') show('date');
   if (action === 'no') { event.preventDefault(); dodge(); }
-  if (action === 'restart') { Object.assign(state,{date:'',time:'',food:''}); show('invite'); }
+  if (action === 'restart') {
+    Object.assign(state,{date:'',time:'',food:''});
+    closeSecret();
+    show('invite');
+  }
+  if (action === 'close-secret') closeSecret();
 });
 noButton.addEventListener('pointerenter', dodge);
+
+document.querySelector('#secretHearts').addEventListener('click', event => {
+  secretTapCount += 1;
+  clearTimeout(secretTapTimer);
+  event.currentTarget.classList.remove('secret-tap');
+  void event.currentTarget.offsetWidth;
+  event.currentTarget.classList.add('secret-tap');
+  if (secretTapCount >= 3) {
+    secretTapCount = 0;
+    const surprise = document.querySelector('#secretSurprise');
+    surprise.classList.add('show');
+    surprise.setAttribute('aria-hidden', 'false');
+    document.querySelector('[data-step="finish"]').classList.add('secret-open');
+    launchConfetti();
+    return;
+  }
+  secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1300);
+});
+
+function closeSecret() {
+  clearTimeout(secretTapTimer);
+  secretTapCount = 0;
+  const surprise = document.querySelector('#secretSurprise');
+  surprise.classList.remove('show');
+  surprise.setAttribute('aria-hidden', 'true');
+  document.querySelector('[data-step="finish"]').classList.remove('secret-open');
+}
 
 const timeToggle = document.querySelector('#timeToggle');
 const timeGrid = document.querySelector('#timeGrid');

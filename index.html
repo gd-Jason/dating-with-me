@@ -91,9 +91,16 @@
         <div><span>TIME</span><strong id="menuTime">待定</strong></div>
         <div><span>MENU</span><strong id="menuFood">待定</strong></div>
       </div>
-      <div class="hearts">♥ ♥ ♥ ♥ ♥</div>
+      <button id="secretHearts" class="hearts" type="button" aria-label="隐藏彩蛋">♥ ♥ ♥ ♥ ♥</button>
       <p class="happy-note">我会准时出现，带着一点紧张和满满的期待 💗</p>
       <button class="text-btn" data-action="restart">再选一次</button>
+      <div id="secretSurprise" class="secret-surprise" role="status" aria-hidden="true">
+        <div class="secret-burst" aria-hidden="true"><i>★</i><i>♥</i><i>✦</i><i>♥</i><i>★</i></div>
+        <div class="secret-sticker">彩蛋!</div>
+        <strong>其实我最期待的，<br>一直都是见到你呀！</strong>
+        <p>被你发现了，那就再多喜欢你一点 💕</p>
+        <button type="button" data-action="close-secret">好啦，我知道啦</button>
+      </div>
     </section>
   </main>
   <script src="app.js"></script>
